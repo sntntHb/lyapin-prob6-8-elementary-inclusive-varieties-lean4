@@ -2,6 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![unsolved-science PR #4287](https://img.shields.io/badge/unsolved--science-PR%20%234287-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4287)
 
 This repository resolves completely **Problem 6.8 (G. Mashevitzky)** from S. Bershadsky, S. Kublanovsky, and G. Mashevitzky, *The Lyapin's notebook: a collection of unsolved problems in Semigroup Theory* ([arXiv:2604.04763](https://arxiv.org/abs/2604.04763), Section 6, lines 774–776):
 
