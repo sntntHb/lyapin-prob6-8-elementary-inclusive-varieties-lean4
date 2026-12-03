@@ -1,0 +1,52 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{Complete Resolution of Mashevitzky's Problem~6.8 on Elementary Inclusive Varieties of Semigroups}
+\author{sntntHb}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve completely \textbf{Problem~6.8 (G.~Mashevitzky)} from S.~Bershadsky, S.~Kublanovsky, and G.~Mashevitzky, \emph{The Lyapin's notebook: a collection of unsolved problems in Semigroup Theory} (\texttt{arXiv:2604.04763}, Section~6, lines~774--776):
+\emph{``Does there exist a variety of semigroups such that the class of its finite (or finitely generated) semigroups forms an elementary inclusive variety?''}
+For any semigroup variety $\mathbf{V}$, we prove that $\mathrm{Fin}(\mathbf{V})$ (respectively $\mathrm{FG}(\mathbf{V})$) forms an elementary inclusive variety if and only if $\mathbf{V} = \mathbf{T}$ is the trivial variety (defined by $x_0 = x_1$). In $\mathbf{T}$, every semigroup has size~$1$, so $\mathrm{Fin}(\mathbf{T}) = \mathrm{FG}(\mathbf{T}) = \mathbf{T}$ is defined by the single finite identical inclusion $x_0 \,\hat{\in}\, \{x_1\}$. Conversely, every nontrivial variety $\mathbf{V}$ contains a finite semigroup $F$ with $|F| \ge 2$ (via cyclic subsemigroups, parity quotients onto $\mathbb{Z}/2\mathbb{Z}$, or the $6$-element $2$-generated free band $FB_2$), hence all finite direct powers $F^{n+1} \in \mathrm{Fin}(\mathbf{V}) \subseteq \mathrm{FG}(\mathbf{V})$. Extending the Fr\'echet filter on $\mathbb{N}$ to a non-principal ultrafilter $\mathcal{U}$ yields an ultraproduct $M = \prod_{n \in \mathbb{N}} F^{n+1}/\mathcal{U}$ that satisfies the full first-order theory of $\mathrm{Fin}(\mathbf{V})$ (and $\mathrm{FG}(\mathbf{V})$) by {\L}o\'s's Theorem, yet receives an injection $(\mathbb{N} \to \{0,1\}) \hookrightarrow M$, contradicting countability of finitely generated semigroups via term G\"odel numbering and Cantor's diagonal theorem. Everything is formalized unconditionally in 1,294 lines of standalone Lean~4 (\texttt{v4.36.0}, zero external imports, zero custom axioms).
+\end{abstract}
+
+\section{Problem Statement and Definitions}
+Following Section~6 of \texttt{arXiv:2604.04763} (lines~717--718), an \emph{inclusive variety} is a class of semigroups defined by universal identical inclusions $u \,\hat{\in}\, V$, where $u \in X^+$ and $V \subseteq X^+$ is countable; an inclusive variety is \emph{elementary} if it is axiomatizable by a set of first-order sentences in the language of semigroups $\{\cdot\}$. Problem~6.8 (lines~774--776) asks:
+\emph{``Does there exist a variety of semigroups such that the class of its finite (or finitely generated) semigroups forms an elementary inclusive variety?''}
+
+\section{Main Classification Theorem}
+\begin{theorem}[Complete resolution of Problem~6.8]
+Let $\mathbf{V}$ be any variety of semigroups (closed under subsemigroups $\mathbb{S}$, homomorphic images $\mathbb{H}$, and finite direct powers $\mathbb{P}_{\mathrm{fin}}$; in particular, any equational variety).
+\begin{enumerate}
+\item If $\mathbf{V} = \mathbf{T}$ is the trivial variety ($x_0 = x_1$), then $\mathrm{Fin}(\mathbf{T}) = \mathrm{FG}(\mathbf{T}) = \mathbf{T}$ is defined by $x_0 \,\hat{\in}\, \{x_1\}$ ($\forall x_0 \forall x_1,\, x_0 = x_1$), so both form an elementary inclusive variety.
+\item If $\mathbf{V}$ is nontrivial (contains at least one semigroup $S$ with distinct elements $a \neq b$), then neither $\mathrm{Fin}(\mathbf{V})$ nor $\mathrm{FG}(\mathbf{V})$ is elementary (and therefore neither can form an elementary inclusive variety).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is immediate because every nonempty semigroup in $\mathbf{T}$ has cardinality~$1$, hence is finite and finitely generated.
+
+For Part~(2), fix $S \in \mathbf{V}$ with $a \neq b \in S$. We first extract a finite nontrivial $F \in \mathbf{V}$ ($|F| \ge 2$):
+\begin{itemize}
+\item If some $x \in S$ has $x^2 \neq x$, consider the cyclic subsemigroup $C = \{x^{k+1} : k \ge 0\} \le S$. Either $x^m = x^n$ for some $1 \le m < n$, in which case $C \in \mathbb{S}(S) \subseteq \mathbf{V}$ is finite with $x \neq x^2$; or all positive powers $x^k$ are distinct, so $C \cong (\mathbb{N}_+, +)$ projects via parity $x^{k+1} \mapsto (k+1) \bmod 2$ onto $(\mathbb{Z}/2\mathbb{Z}, +) \in \mathbb{H}\mathbb{S}(S) \subseteq \mathbf{V}$.
+\item Otherwise $\forall x \in S,\, x^2 = x$ ($S$ is a band). By Green--Rees normal form in bands, the $6$-element subset $\{a, b, ab, ba, aba, bab\} \subseteq S$ is closed under multiplication, giving a finite subband $F \in \mathbb{S}(S) \subseteq \mathbf{V}$ with distinct elements $a \neq b$.
+\end{itemize}
+Closure under finite direct powers places $F^{n+1} \in \mathrm{Fin}(\mathbf{V}) \subseteq \mathrm{FG}(\mathbf{V})$ for every $n \in \mathbb{N}$.
+
+Extend the Fr\'echet filter on $\mathbb{N}$ by Zorn's Lemma to a non-principal ultrafilter $\mathcal{U}$ on $\mathbb{N}$, and form the ultraproduct $M := \prod_{n \in \mathbb{N}} F^{n+1} / \mathcal{U}$. Fix $a \neq b \in F$. Sending $r : \mathbb{N} \to \{0,1\}$ to the $\mathcal{U}$-equivalence class of $n \mapsto \bigl(i \mapsto \text{if } r(i)=1 \text{ then } a \text{ else } b\bigr)$ yields an injection $\mathrm{emb} : (\mathbb{N} \to \{0,1\}) \hookrightarrow M$, because if $r(k) \neq s(k)$ then their representatives differ in all coordinates $n \ge k$, and $\{n \in \mathbb{N} : k < n+1\} \in \mathcal{U}$. On the other hand, any finitely generated semigroup $G = \langle g_0, \dots, g_{m-1} \rangle$ has a surjection from binary semigroup terms over $\mathbb{N}$, and the binary pairing code $\mathrm{enc}(\mathrm{var}\, n) = 2n$, $\mathrm{enc}(t_1 \cdot t_2) = 2 \cdot 2^{\mathrm{enc}(t_1)}(2\,\mathrm{enc}(t_2) + 1) + 1$ injects terms into $\mathbb{N}$. Hence $M \notin \mathrm{FG}(\mathbf{V})$ (and therefore $M \notin \mathrm{Fin}(\mathbf{V})$) by Cantor's diagonal argument.
+
+Finally, if $\mathrm{Fin}(\mathbf{V})$ (or $\mathrm{FG}(\mathbf{V})$) were axiomatized by a first-order theory $\mathrm{Th}$, every $F^{n+1}$ would model $\mathrm{Th}$, so $M \models \mathrm{Th}$ by {\L}o\'s's Theorem, forcing $M \in \mathrm{FG}(\mathbf{V})$, contradiction.
+\end{proof}
+
+\section{Lean~4 Formalization}
+The standalone Lean~4 file \texttt{LyapinProb6\_8.lean} (1,294 lines, toolchain \texttt{leanprover/lean4:v4.36.0}, zero external imports, zero custom axioms) proves all components from scratch, including Kneser's proof of Zorn's lemma, ultraproducts and {\L}o\'s's Theorem, term G\"odel encoding, Cantor's theorem, and all seven main classification theorems (\texttt{trivialVariety\_fin\_isElementaryInclusive}, \texttt{trivialVariety\_fg\_isElementaryInclusive}, \texttt{nontrivial\_variety\_fin\_not\_elementary\_inclusive}, \texttt{nontrivial\_variety\_fg\_not\_elementary\_inclusive}, and their equational-variety corollaries), depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{document}

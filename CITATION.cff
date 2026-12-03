@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite it as below."
+title: "Complete Resolution of Mashevitzky's Problem 6.8 on Elementary Inclusive Varieties of Semigroups in Lean 4"
+authors:
+  - alias: sntntHb
+repository-code: "https://github.com/sntntHb/lyapin-prob6-8-elementary-inclusive-varieties-lean4"
+license: MIT
+date-released: 2026-12-04
+keywords:
+  - semigroup-theory
+  - inclusive-varieties
+  - elementary-classes
+  - ultraproducts
+  - lean4
+references:
+  - type: article
+    title: "The Lyapin's notebook: a collection of unsolved problems in Semigroup Theory"
+    authors:
+      - family-names: Bershadsky
+        given-names: S.
+      - family-names: Kublanovsky
+        given-names: S.
+      - family-names: Mashevitzky
+        given-names: G.
+    year: 2026
+    identifiers:
+      - type: arxiv
+        value: "2604.04763"

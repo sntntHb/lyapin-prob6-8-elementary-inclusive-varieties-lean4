@@ -1,0 +1,27 @@
+{
+  "title": "Complete Resolution of Mashevitzky's Problem 6.8 on Elementary Inclusive Varieties of Semigroups (Lyapin's Notebook, arXiv:2604.04763 in Lean 4)",
+  "upload_type": "software",
+  "description": "Self-contained Lean 4 (v4.36.0, 1,294 lines, zero external imports) formalization and Python verification suite completely resolving Problem 6.8 (G. Mashevitzky) from S. Bershadsky, S. Kublanovsky, and G. Mashevitzky, The Lyapin's notebook: a collection of unsolved problems in Semigroup Theory (arXiv:2604.04763, lines 774-776). Proves that Fin(V) and FG(V) form elementary inclusive varieties uniquely when V is the trivial variety (x_0 = x_1), and never for any nontrivial variety V (via Los's theorem on ultraproducts of finite powers and Cantor diagonalization).",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "semigroup theory",
+    "inclusive varieties",
+    "elementary classes",
+    "ultraproducts",
+    "Los theorem",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2604.04763",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ]
+}
