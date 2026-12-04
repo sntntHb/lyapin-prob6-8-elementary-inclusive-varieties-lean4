@@ -1,5 +1,6 @@
 # Complete Resolution of Mashevitzky's Problem 6.8 (`FORM-21599`)
 
+[![Verify Lean 4](https://github.com/sntntHb/lyapin-prob6-8-elementary-inclusive-varieties-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/lyapin-prob6-8-elementary-inclusive-varieties-lean4/actions/workflows/verify.yml)
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![unsolved-science PR #4287](https://img.shields.io/badge/unsolved--science-PR%20%234287-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4287)
