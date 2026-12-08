@@ -1,6 +1,7 @@
 # Complete Resolution of Mashevitzky's Problem 6.8 (`FORM-21599`)
 
 [![Verify Lean 4](https://github.com/sntntHb/lyapin-prob6-8-elementary-inclusive-varieties-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/lyapin-prob6-8-elementary-inclusive-varieties-lean4/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24832107.svg)](https://doi.org/10.5281/zenodo.24832107)
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![unsolved-science PR #4287](https://img.shields.io/badge/unsolved--science-PR%20%234287-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4287)
@@ -14,6 +15,11 @@ This repository resolves completely **Problem 6.8 (G. Mashevitzky)** from S. Ber
 2. For **every nontrivial variety** $\mathbf{V}$ (closed under subsemigroups, homomorphic images, and finite direct powers — including every nontrivial equational variety), neither $\mathrm{Fin}(\mathbf{V})$ nor $\mathrm{FG}(\mathbf{V})$ is elementary in first-order semigroup logic, so neither forms an elementary inclusive variety (`nontrivial_variety_fin_not_elementary_inclusive`, `nontrivial_variety_fg_not_elementary_inclusive`).
 
 ---
+
+## Zenodo Archive
+
+- **Version `v1.0.0` DOI:** [`10.5281/zenodo.24832107`](https://doi.org/10.5281/zenodo.24832107) ([Record 24832107](https://zenodo.org/records/24832107))
+- **Concept DOI (all versions):** [`10.5281/zenodo.24832106`](https://doi.org/10.5281/zenodo.24832106)
 
 ## Proof Summary
 
